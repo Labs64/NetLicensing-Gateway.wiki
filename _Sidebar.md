@@ -1,2 +1,2 @@
-* [[NetLicensing / MyCommerce integration|Home]]
+* [[NetLicensing Gateway|Home]]
   * [[NetLicensing setup|NetLicensing-setup]]
