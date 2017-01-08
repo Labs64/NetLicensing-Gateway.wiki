@@ -23,7 +23,9 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 We assume you have successfully signed up to MyCommerce and activated your account.
 #### Step 1: Create your products
 * Click on **Create Product** and choose **Product**
+    [[images/2016-12-29_12-45-27.png]]
 * Configure **Details** of your product
+    [[images/2016-12-29_12-48-24.png]]
 * Configure **Description**, **Marketing** (if necessary)
 
 #### Step 2: Configure **Delivery**
