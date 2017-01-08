@@ -38,7 +38,8 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 * licenseTemplateNumber=ESUBS01-DEMO - List of NetLicensing license template numbers (at least one required)
 
 # Configuring MyCommerce
-We assume you have successfully signed up to MyCommerce and activated your account.
+We assume you have successfully signed up to MyCommerce and activated your account. Also necessary products / product modules / license templates are configured in NetLicensing.
+
 #### Step 1: Create your products
 * Click **Create Product** and choose **Product**
     [[images/2016-12-29_12-45-27.png]]
