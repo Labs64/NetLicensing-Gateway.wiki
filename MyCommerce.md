@@ -64,5 +64,5 @@ Subscription renewal requires existing licensee number to be passed to the code 
     Attention: The input field must be configured for all languages, otherwise it will disappear on the checkout page when user switches languages. When additional languages are configured, it becomes visible on the checkout page only after certain time, not immediately.
 
 #### Step 4: Verify order confirmation page
-    User should receive an order confirmation page with licensee number as license code:
-    [[images/2016-12-29_14-27-39.png]]
+User should receive an order confirmation page with licensee number as license code:
+[[images/2016-12-29_14-27-39.png]]
