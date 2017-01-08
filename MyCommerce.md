@@ -12,7 +12,8 @@ MyCommerce product may be configured to add licenses to existing licensee, inste
 * For multiple products in the same shopping cart, same NetLicensing product must be used
 
 # URL format
-<tbd>/mycommerce/codegen/{productNumber}?{param}={val}&{param}={val}&...
+{baseUrl}/mycommerce/codegen/{productNumber}?{param}={val}&{param}={val}&...
+* {baseUrl} - NetLicensing Gateway base URL (tbd)
 * {productNumber} - replace with the actual product number from NetLicensing
 * request params:
     * licenseTemplateNumber - license will be created from each specified license template. Multiple allowed.
