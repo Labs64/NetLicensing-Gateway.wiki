@@ -4,6 +4,7 @@ This easy-to-follow tutorial will help you integrate [Labs64 NetLicensing](http:
 
 Supported eCommerce systems:
 * [[MyCommerce]]
+* [FastSpring](https://github.com/Labs64/NetLicensing-FastSpring/wiki)
 
 #### License Acquisition Flow
 _TODO_
