@@ -40,29 +40,38 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 # Configuring MyCommerce
 We assume you have successfully signed up to MyCommerce and activated your account. Also necessary products / product modules / license templates are configured in NetLicensing.
 
+
 #### Step 1: Create your products
 * Click **Create Product** and choose **Product**
-    [[images/2016-12-29_12-45-27.png]]
+[[images/01_create-product.png]]
+
 * Configure **Details** of your product
-    [[images/2016-12-29_12-49-36.png]]
+[[images/02_edit-product.png]]
+
 * Configure **Description**, **Marketing** (if necessary)
+
 
 #### Step 2: Configure **Delivery**
 * Click **Edit** in Delivery section
-    [[images/2016-12-29_13-00-40.png]]
+[[images/03_edit-delivery.png]]
+
 * Choose **License key** and click **Add**
-    [[images/2016-12-29_13-02-22.png]]
+[[images/04_edit-delivery-types.png]]
+
 * Select **Key generator via a URL**, enter URL (see above) and choose **UTF-8** in **Key generator version**.
-    [[images/2016-12-29_13-13-30.png]]
+[[images/05_edit-delivery-key-generator.png]]
+
 
 #### Step 3: Solution for Subscription renewal
 Subscription renewal requires existing licensee number to be passed to the code generator. This is accomplished by letting the user to enter it in the custom field. To configure custom field:
 * Click **Additional Options**
-    [[images/2016-12-29_13-50-11.png]]
+[[images/06_additional-options.png]]
+
 * set **ID** value to **`LICENSEENUMBER`**
-    [[images/2016-12-29_13-53-14.png]]
-    Attention: The input field must be configured for all languages, otherwise it will disappear on the checkout page when user switches languages. When additional languages are configured, it becomes visible on the checkout page only after certain time, not immediately.
+[[images/07_edit-additional-options.png]]
+Attention: The input field must be configured for all languages, otherwise it will disappear on the checkout page when user switches languages. When additional languages are configured, it becomes visible on the checkout page only after certain time, not immediately.
+
 
 #### Step 4: Verify order confirmation page
 User should receive an order confirmation page with licensee number as license code:
-[[images/2016-12-29_14-27-39.png]]
+[[images/08_order-complete.png]]
