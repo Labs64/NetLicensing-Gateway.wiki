@@ -12,7 +12,7 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 * For multiple products in the same shopping cart, same NetLicensing product must be used
 
 # URL format
-    https://{user}:{pass}@{baseUrl}/mycommerce/codegen/{productNumber}?{param}={val}&{param}={val}&...
+    https://{user}:{pass}@gateway.netlicensing.io/mycommerce/codegen/{productNumber}?{param}={val}&{param}={val}&...
 * {user} - NetLicensing user name
 * {pass} - NetLicensing password
 * {baseUrl} - NetLicensing Gateway base URL (tbd, fix also in examples below)
@@ -22,17 +22,17 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
     * saveUserData - "true" will trigger saving of the user data passed by MyCommerce with the created licensee as custom properties. Default is "false".
 
 #### Example 1
-    URL: https://demo:demo@go.netlicensing.io/gateway/mycommerce/codegen/PFLOAT-DEMO?saveUserData=false&licenseTemplateNumber=EFLOAT01-DEMO&licenseTemplateNumber=EFLOAT02-DEMO
+    URL: https://demo:demo@gateway.netlicensing.io/mycommerce/codegen/PFLOAT-DEMO?saveUserData=false&licenseTemplateNumber=EFLOAT01-DEMO&licenseTemplateNumber=EFLOAT02-DEMO
 * demo:demo - NetLicensing credentials
-* go.netlicensing.io/gateway/mycommerce/codegen/ - URL to code generator
+* gateway.netlicensing.io/mycommerce/codegen/ - URL to code generator
 * PFLOAT-DEMO - NetLicensing productNumber (required)
 * saveUserData=false - don't save user information collected by MyCommerce with new licensee
 * licenseTemplateNumber=EFLOAT01-DEMO&licenseTemplateNumber=EFLOAT02-DEMO - List of NetLicensing license template numbers (at least one required)
 
 #### Example 2
-    URL: https://username:password@go.netlicensing.io/gateway/mycommerce/codegen/PSUBS-DEMO?saveUserData=true&licenseTemplateNumber=ESUBS01-DEMO
+    URL: https://username:password@gateway.netlicensing.io/mycommerce/codegen/PSUBS-DEMO?saveUserData=true&licenseTemplateNumber=ESUBS01-DEMO
 * username:password - NetLicensing credentials
-* go.netlicensing.io/gateway/mycommerce/codegen/ - URL to code generator
+* gateway.netlicensing.io/mycommerce/codegen/ - URL to code generator
 * PSUBS-DEMO - Product Number in netlicensing.io (required)
 * saveUserData=true - save user information (such as email, last name, first name, etc.) collected by MyCommerce with new licensee as custom properties
 * licenseTemplateNumber=ESUBS01-DEMO - List of NetLicensing license template numbers (at least one required)
