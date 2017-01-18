@@ -7,4 +7,4 @@ Supported eCommerce systems:
 * [FastSpring](https://github.com/Labs64/NetLicensing-FastSpring/wiki)
 
 #### License Acquisition Flow
-_TODO_
+[[images/00_external-ecommerce-flow.png]]
