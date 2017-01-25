@@ -90,6 +90,7 @@ Since MyCommerce does not allow to specify the quantity upper limit, the only po
 
 # Error handling
 In case an error happens in the Remote Code Generator, MyCommerce will not complete the purchase, and the end user will not receive his order confirmation. Instead, MyCommerce will send you as a vendor a notification message to the email associated with your MyCommerce account. The email will contain the "ShareIt Ref #" that is the PURCHASE_ID of the failed transaction. You can use this number to retrieve the NetLicensing Gateway log by sending the following request:
+
     https://gateway.netlicensing.io/mycommerce/log?PURCHASE_ID={shareit_ref_no}
 
 NetLicensing Gateway keeps the logs for 30 days.
