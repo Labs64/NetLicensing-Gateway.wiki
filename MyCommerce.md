@@ -17,7 +17,7 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 
 <a name="limitations"/>
 # Limitations
-* Too big quantity may lead to incomplete purchase, see "Quantity support" below.
+* Too big quantity may lead to incomplete purchase, see [Quantity support](#quantitysupport) below.
 
 <a name="urlformat"/>
 # URL format
