@@ -96,7 +96,7 @@ Quantity parameter from the shopping cart is supported in two different modes:
 *Mode 2:* Enabled by setting the *quantityToLicensee* parameter to "true". In this case quantity >1 will be equivalent to the same number of separate checkouts, i.e. the Gateway will create as many licensees as the requested quantity, each licensee getting the licenses according to the specified license templates. Generated licensee numbers are returned as comma-separated list.
 
 ## Big quantity issue
-Execution time of a single request to the Gateway will proportionally increase with the quantity. If too big quantity is entered (in a range of hundreds), MyCommerce will timeout on external code generator execution, reporting the purchase as failed. The Gateway will nevertheless finish its job, however all generated licensee numbers will not be returned to the user.
+Execution time of a single request to the Gateway will linear increase with the quantity. If too big quantity is entered (in a range of hundreds), MyCommerce will timeout on external code generator execution, reporting the purchase as failed. The Gateway will nevertheless finish its job, however all generated licensee numbers will not be returned to the user.
 
 Since MyCommerce does not allow to specify the quantity upper limit, the only possible way to avoid this situation currently is to prevent the quantity change by the user in the shopping cart:
 
