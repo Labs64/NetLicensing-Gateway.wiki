@@ -54,38 +54,38 @@ We assume you have successfully signed up to MyCommerce and activated your accou
 
 #### Step 1: Create your products
 * Click **Create Product** and choose **Product**
-[[images/01_create-product.png]]
+[[images/MyCommerce/01_create-product.png]]
 
 * Configure **Details** of your product
-[[images/02_edit-product.png]]
+[[images/MyCommerce/02_edit-product.png]]
 
 * Configure **Description**, **Marketing** (if necessary)
 
 
 #### Step 2: Configure **Delivery**
 * Click **Edit** in Delivery section
-[[images/03_edit-delivery.png]]
+[[images/MyCommerce/03_edit-delivery.png]]
 
 * Choose **License key** and click **Add**
-[[images/04_edit-delivery-types.png]]
+[[images/MyCommerce/04_edit-delivery-types.png]]
 
 * Select **Key generator via a URL**, enter URL (see above) and choose **UTF-8** in **Key generator version**.
-[[images/05_edit-delivery-key-generator.png]]
+[[images/MyCommerce/05_edit-delivery-key-generator.png]]
 
 
 #### Step 3: Solution for Subscription renewal
 Subscription renewal requires existing licensee number to be passed to the code generator. This is accomplished by letting the user to enter it in the custom field. To configure custom field:
 * Click **Additional Options**
-[[images/06_additional-options.png]]
+[[images/MyCommerce/06_additional-options.png]]
 
 * set **ID** value to **`LICENSEENUMBER`**
-[[images/07_edit-additional-options.png]]
+[[images/MyCommerce/07_edit-additional-options.png]]
 Attention: The input field must be configured for all languages, otherwise it will disappear on the checkout page when user switches languages. When additional languages are configured, it becomes visible on the checkout page only after certain time, not immediately.
 
 
 #### Step 4: Verify order confirmation page
 User should receive an order confirmation page with licensee number as license code:
-[[images/08_order-complete.png]]
+[[images/MyCommerce/08_order-complete.png]]
 
 <a name="quantitysupport"/>
 # Quantity support
@@ -98,7 +98,13 @@ Quantity parameter from the shopping cart is supported in two different modes:
 ## Big quantity issue
 Execution time of a single request to the Gateway will proportionally increase with the quantity. If too big quantity is entered (in a range of hundreds), MyCommerce will timeout on external code generator execution, reporting the purchase as failed. The Gateway will nevertheless finish its job, however all generated licensee numbers will not be returned to the user.
 
-Since MyCommerce does not allow to specify the quantity upper limit, the only possible way to avoid this situation currently is to prevent the quantity change in the shopping cart by the user ("Prevent changes to the cart" -> "Prevent changes to quantity and product removal" option on MyCommerce product links generation).
+Since MyCommerce does not allow to specify the quantity upper limit, the only possible way to avoid this situation currently is to prevent the quantity change by the user in the shopping cart:
+
+On the generate links page:
+[[images/MyCommerce/20_generate-link.png]]
+
+Select "Prevent changes to the cart" -> "Prevent changes to quantity and product removal"
+[[images/MyCommerce/21_prevent-quantity-changes.png]]
 
 <a name="errorhandling"/>
 # Error handling
