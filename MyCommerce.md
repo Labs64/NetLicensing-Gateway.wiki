@@ -1,9 +1,9 @@
-[Introduction](#introduction)
-[Limitations](#limitations)
-[URL format](#urlformat)
-[Configuring MyCommerce](#configuringmycommerce)
-[Quantity support](#quantitysupport)
-[Error handling](#errorhandling)
+[Introduction](#introduction)  
+[Limitations](#limitations)  
+[URL format](#urlformat)  
+[Configuring MyCommerce](#configuringmycommerce)  
+[Quantity support](#quantitysupport)  
+[Error handling](#errorhandling)  
 
 <a name="introduction"/>
 # Introduction
