@@ -1,5 +1,5 @@
 # Introduction
-Subsequent description assumes you're familiar with [[NetLicensing setup]].
+In this manual we assume you're familiar with NetLicensing and prepared a [[NetLicensing setup]] for your product.
 
 Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Generator](http://help.mycommerce.com/add-topics/product-setup/211-prodsetup-licensingoptions#remote). NetLicensing Gateway returns licensee number as license code.
 
@@ -87,3 +87,9 @@ Quantity parameter from the shopping cart is supported in two different modes:
 Execution time of a single request to the Gateway will proportionally increase with the quantity. If too big quantity is entered (in a range of hundreds), MyCommerce will timeout on external code generator execution, reporting the purchase as failed. The Gateway will nevertheless finish its job, however all generated licensee numbers will not be returned to the user.
 
 Since MyCommerce does not allow to specify the quantity upper limit, the only possible way to avoid this situation currently is to prevent the quantity change in the shopping cart by the user ("Prevent changes to the cart" -> "Prevent changes to quantity and product removal" option on MyCommerce product links generation).
+
+# Error handling
+In case an error happens in the Remote Code Generator, MyCommerce will not complete the purchase, and the end user will not receive his order confirmation. Instead, MyCommerce will send you as a vendor a notification message to the email associated with your MyCommerce account. The email will contain the "ShareIt Ref #" that is the PURCHASE_ID of the failed transaction. You can use this number to retrieve the NetLicensing Gateway log by sending the following request:
+    https://gateway.netlicensing.io/mycommerce/log?PURCHASE_ID={shareit_ref_no}
+
+NetLicensing Gateway keeps the logs for 30 days.
