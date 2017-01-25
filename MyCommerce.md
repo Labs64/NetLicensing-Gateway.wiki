@@ -1,3 +1,11 @@
+[Introduction](#introduction)
+[Limitations](#limitations)
+[URL format](#urlformat)
+[Configuring MyCommerce](#configuringmycommerce)
+[Quantity support](#quantitysupport)
+[Error handling](#errorhandling)
+
+<a name="introduction"/>
 # Introduction
 In this manual we assume you're familiar with NetLicensing and prepared a [[NetLicensing setup]] for your product.
 
@@ -7,9 +15,11 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 
 **Option 2:** MyCommerce product may be configured to add licenses to an existing licensee, instead of creating a new one. To use this functionality, custom field with id 'LICENSEENUMBER' must be configured for this product.
 
+<a name="limitations"/>
 # Limitations
 * Too big quantity may lead to incomplete purchase, see "Quantity support" below.
 
+<a name="urlformat"/>
 # URL format
     https://{user}:{pass}@gateway.netlicensing.io/mycommerce/codegen/{productNumber}?{param}={val}&{param}={val}&...
 * {user} - NetLicensing user name
@@ -37,6 +47,7 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 * saveUserData=true - save user information (such as email, last name, first name, etc.) collected by MyCommerce with new licensee as custom properties
 * licenseTemplateNumber=ESUBS01-DEMO - List of NetLicensing license template numbers (at least one required)
 
+<a name="configuringmycommerce"/>
 # Configuring MyCommerce
 We assume you have successfully signed up to MyCommerce and activated your account. Also necessary products / product modules / license templates are configured in NetLicensing.
 
@@ -76,6 +87,7 @@ Attention: The input field must be configured for all languages, otherwise it wi
 User should receive an order confirmation page with licensee number as license code:
 [[images/08_order-complete.png]]
 
+<a name="quantitysupport"/>
 # Quantity support
 Quantity parameter from the shopping cart is supported in two different modes:
 
@@ -88,6 +100,7 @@ Execution time of a single request to the Gateway will proportionally increase w
 
 Since MyCommerce does not allow to specify the quantity upper limit, the only possible way to avoid this situation currently is to prevent the quantity change in the shopping cart by the user ("Prevent changes to the cart" -> "Prevent changes to quantity and product removal" option on MyCommerce product links generation).
 
+<a name="errorhandling"/>
 # Error handling
 In case an error happens in the Remote Code Generator, MyCommerce will not complete the purchase, and the end user will not receive his order confirmation. Instead, MyCommerce will send you as a vendor a notification message to the email associated with your MyCommerce account. The email will contain the "ShareIt Ref #" that is the PURCHASE_ID of the failed transaction. You can use this number to retrieve the NetLicensing Gateway log by sending the following request:
 
