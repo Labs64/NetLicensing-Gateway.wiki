@@ -8,8 +8,7 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 **Option 2:** MyCommerce product may be configured to add licenses to an existing licensee, instead of creating a new one. To use this functionality, custom field with id 'LICENSEENUMBER' must be configured for this product.
 
 # Limitations
-* Quantity is not supported (assuming 1)
-* For multiple products in the same shopping cart, same NetLicensing product must be used
+* Too big quantity may lead to incomplete purchase, see "Quantity support" below.
 
 # URL format
     https://{user}:{pass}@gateway.netlicensing.io/mycommerce/codegen/{productNumber}?{param}={val}&{param}={val}&...
@@ -20,6 +19,7 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 * request params ({param}={val}):
     * licenseTemplateNumber - license will be created from each specified license template. Multiple allowed.
     * saveUserData - "true" will trigger saving of the user data passed by MyCommerce with the created licensee as custom properties. Default is "false".
+    * quantityToLicensee - "true" instructs the gateway to create a new licensee for each item for purchase with quantity >1. Default is "false". See "Quantity support" below.
 
 #### Example 1
     URL: https://demo:demo@gateway.netlicensing.io/mycommerce/codegen/PFLOAT-DEMO?saveUserData=false&licenseTemplateNumber=EFLOAT01-DEMO&licenseTemplateNumber=EFLOAT02-DEMO
@@ -75,3 +75,15 @@ Attention: The input field must be configured for all languages, otherwise it wi
 #### Step 4: Verify order confirmation page
 User should receive an order confirmation page with licensee number as license code:
 [[images/08_order-complete.png]]
+
+# Quantity support
+Quantity parameter from the shopping cart is supported in two different modes:
+
+*Mode 1 (default):* When *quantityToLicensee* parameter is set to "false" or omitted, Gateway will add as many licenses as the requested quantity to the same licensee for each license template. You must only specify license templates that may be used to create multiple licenses for the same licensee, e.g. subscription time volume. Specifying license template that only allows a single license will lead to an error on quantity >1.
+
+*Mode 2:* Enabled by setting the *quantityToLicensee* parameter to "true". In this case quantity >1 will be equivalent to the same number of separate checkouts, i.e. the Gateway will create as many licensees as the requested quantity, each licensee getting the licenses according to the specified license templates. Generated licensee numbers are returned as comma-separated list.
+
+## Big quantity issue
+Execution time of a single request to the Gateway will proportionally increase with the quantity. If too big quantity is entered (in a range of hundreds), MyCommerce will timeout on external code generator execution, reporting the purchase as failed. The Gateway will nevertheless finish its job, however all generated licensee numbers will not be returned to the user.
+
+Since MyCommerce does not allow to specify the quantity upper limit, the only possible way to avoid this situation currently is to prevent the quantity change in the shopping cart by the user ("Prevent changes to the cart" -> "Prevent changes to quantity and product removal" option on MyCommerce product links generation).
