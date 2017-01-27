@@ -108,8 +108,8 @@ Select "Prevent changes to the cart" -> "Prevent changes to quantity and product
 
 <a name="errorhandling"/>
 # Error handling
-In case an error happens in the Remote Code Generator, MyCommerce will not complete the purchase, and the end user will not receive his order confirmation. Instead, MyCommerce will send you as a vendor a notification message to the email associated with your MyCommerce account. The email will contain the "ShareIt Ref #" that is the PURCHASE_ID of the failed transaction. You can use this number to retrieve the NetLicensing Gateway log by sending the following request:
+In case an error happens in the Remote Code Generator, MyCommerce will not complete the purchase, and the end user will not receive his order confirmation, but will be redirected to an error page. Besides, MyCommerce will send you as a vendor a notification message to the email associated with your MyCommerce account. The error page and the email will contain the "Ref #" that is the PURCHASE_ID of the failed transaction. You can use this number to retrieve the NetLicensing Gateway log by sending the following request:
 
-    https://gateway.netlicensing.io/mycommerce/log?PURCHASE_ID={shareit_ref_no}
+    https://gateway.netlicensing.io/mycommerce/log?PURCHASE_ID={ref_no}
 
-NetLicensing Gateway keeps the logs for 30 days.
+NetLicensing Gateway keeps the logs within several days, however logs are currently only kept in memory and will be lost on gateway maintenance.
