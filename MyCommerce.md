@@ -29,7 +29,7 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 * request params ({param}={val}):
     * licenseTemplateNumber - license will be created from each specified license template. Multiple allowed.
     * saveUserData - "true" will trigger saving of the user data passed by MyCommerce with the created licensee as custom properties. Default is "false".
-    * quantityToLicensee - "true" instructs the gateway to create a new licensee for each item for purchase with quantity >1. Default is "false". See "Quantity support" below.
+    * quantityToLicensee - "false" instructs the gateway to create multiple licenses for the same licensee with quantity >1. Default is "true" - generate as many licensees as the given quantity. See "Quantity support" below.
 
 #### Example 1
     URL: https://demo:demo@gateway.netlicensing.io/mycommerce/codegen/PFLOAT-DEMO?saveUserData=false&licenseTemplateNumber=EFLOAT01-DEMO&licenseTemplateNumber=EFLOAT02-DEMO
@@ -91,9 +91,9 @@ User should receive an order confirmation page with licensee number as license c
 # Quantity support
 Quantity parameter from the shopping cart is supported in two different modes:
 
-*Mode 1 (default):* When *quantityToLicensee* parameter is set to "false" or omitted, Gateway will add as many licenses as the requested quantity to the same licensee for each license template. You must only specify license templates that may be used to create multiple licenses for the same licensee, e.g. subscription time volume. Specifying license template that only allows a single license will lead to an error on quantity >1.
+**Mode 1 (default):** Enabled by default (*quantityToLicensee* omitted) or by setting the *quantityToLicensee* parameter explicitly to "true". In this case quantity >1 will be equivalent to the same number of separate checkouts, i.e. the Gateway will create as many licensees as the requested quantity, each licensee getting the licenses according to the specified license templates. Generated licensee numbers are returned as a list, one number per line ('\n' separated).
 
-*Mode 2:* Enabled by setting the *quantityToLicensee* parameter to "true". In this case quantity >1 will be equivalent to the same number of separate checkouts, i.e. the Gateway will create as many licensees as the requested quantity, each licensee getting the licenses according to the specified license templates. Generated licensee numbers are returned as comma-separated list.
+**Mode 2:** Activated by setting *quantityToLicensee* parameter to "false". Gateway will add as many licenses as the requested quantity to the same licensee for each license template. *Note: you must only specify license templates that may be used to create multiple licenses for the same licensee, e.g. subscription time volume. Specifying license template that only allows a single license will lead to an error on quantity >1.*
 
 ## Big quantity issue
 Execution time of a single request to the Gateway will linear increase with the quantity. If too big quantity is entered (in a range of hundreds), MyCommerce will timeout on external code generator execution, reporting the purchase as failed. The Gateway will nevertheless finish its job, however all generated licensee numbers will not be returned to the user.
@@ -110,6 +110,9 @@ Select "Prevent changes to the cart" -> "Prevent changes to quantity and product
 # Error handling
 In case an error happens in the Remote Code Generator, MyCommerce will not complete the purchase, and the end user will not receive his order confirmation, but will be redirected to an error page. Besides, MyCommerce will send you as a vendor a notification message to the email associated with your MyCommerce account. The error page and the email will contain the "Ref #" that is the PURCHASE_ID of the failed transaction. You can use this number to retrieve the NetLicensing Gateway log by sending the following request:
 
-    https://gateway.netlicensing.io/mycommerce/log?PURCHASE_ID={ref_no}
+    https://{user}:{pass}@gateway.netlicensing.io/mycommerce/log/{productNumber}[?PURCHASE_ID={ref_no}]
 
-NetLicensing Gateway keeps the logs within several days, however logs are currently only kept in memory and will be lost on gateway maintenance.
+* {user}, {pass} and {productNumber} - same as for codegen endpoint (see above)
+* {ref_no} - Optional reference number / purchase id from MyCommerce error notification. If PURCHASE_ID parameter omitted, entire log for the given productNumber is returned.
+
+NetLicensing Gateway keeps the logs for 30 days, however logs are only kept in memory and will be lost on gateway maintenance, therefore we encourage you to retrieve the logs as soon as possible upon error detection.
