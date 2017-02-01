@@ -27,9 +27,9 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 * {baseUrl} - NetLicensing Gateway base URL (tbd, fix also in examples below)
 * {productNumber} - replace with the actual product number from NetLicensing
 * request params ({param}={val}):
-    * licenseTemplateNumber - license will be created from each specified license template. Multiple allowed.
-    * saveUserData - "true" will trigger saving of the user data passed by MyCommerce with the created licensee as custom properties. Default is "false".
-    * quantityToLicensee - "false" instructs the gateway to create multiple licenses for the same licensee with quantity >1. Default is "true" - generate as many licensees as the given quantity. See "Quantity support" below.
+    * **licenseTemplateNumber** - license will be created from each specified license template. Multiple allowed.
+    * **saveUserData** - "true" will trigger saving of the user data passed by MyCommerce with the created licensee as custom properties. Default is "false".
+    * **quantityToLicensee** - "false" instructs the gateway to create multiple licenses for the same licensee with quantity >1. Default is "true" - generate as many licensees as the given quantity. See "Quantity support" below.
 
 #### Example 1
     URL: https://demo:demo@gateway.netlicensing.io/mycommerce/codegen/PFLOAT-DEMO?saveUserData=false&licenseTemplateNumber=EFLOAT01-DEMO&licenseTemplateNumber=EFLOAT02-DEMO
