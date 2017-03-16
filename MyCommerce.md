@@ -22,6 +22,7 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 * Too big quantity may lead to incomplete purchase, see [Quantity support](#quantitysupport) below.
 
 <a name="urlformat"/>
+
 # URL format
     https://{user}:{pass}@gateway.netlicensing.io/mycommerce/codegen/{productNumber}?{param}={val}&{param}={val}&...
 * {user} - NetLicensing user name
