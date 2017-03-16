@@ -5,8 +5,6 @@
 [Quantity support](#quantitysupport)  
 [Error handling](#errorhandling)  
 
-<a name="introduction"/>
-
 # Introduction
 In this manual we assume you're familiar with NetLicensing and prepared a [[NetLicensing setup]] for your product.
 
@@ -15,8 +13,6 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 **Option 1:** a new licensee is created for every MyCommerce purchase. MyCommerce allows to purchase several products at once (in the same shopping cart), in this case all these MyCommerce products must be mapped to a single NetLicensing product, and all will be associated with the same licensee. Accordingly, MyCommerce will return the same license code several times.
 
 **Option 2:** MyCommerce product may be configured to add licenses to an existing licensee, instead of creating a new one. To use this functionality, custom field with id 'LICENSEENUMBER' must be configured for this product.
-
-<a name="limitations"/>
 
 # Limitations
 * Too big quantity may lead to incomplete purchase, see [Quantity support](#quantitysupport) below.
