@@ -116,3 +116,6 @@ In case an error happens in the Remote Code Generator, MyCommerce will not compl
 * {ref_no} - Optional reference number / purchase id from MyCommerce error notification. If PURCHASE_ID parameter omitted, entire log for the given productNumber is returned.
 
 NetLicensing Gateway keeps the logs for 30 days, however logs are only kept in memory and will be lost on gateway maintenance, therefore we encourage you to retrieve the logs as soon as possible upon error detection.
+
+## Non-existing product case
+If you see `NotFoundException: Requested product does not exist` instead of the log, ensure your productNumber is correct. If the same productNumber was used for the failed `codegen` call, the failure was due to the wrong productNumber, no logs can be retrieved in this case.
