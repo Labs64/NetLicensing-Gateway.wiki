@@ -6,6 +6,7 @@
 [Error handling](#errorhandling)  
 
 <a name="introduction"/>
+
 # Introduction
 In this manual we assume you're familiar with NetLicensing and prepared a [[NetLicensing setup]] for your product.
 
@@ -16,6 +17,7 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 **Option 2:** MyCommerce product may be configured to add licenses to an existing licensee, instead of creating a new one. To use this functionality, custom field with id 'LICENSEENUMBER' must be configured for this product.
 
 <a name="limitations"/>
+
 # Limitations
 * Too big quantity may lead to incomplete purchase, see [Quantity support](#quantitysupport) below.
 
@@ -48,6 +50,7 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 * licenseTemplateNumber=ESUBS01-DEMO - List of NetLicensing license template numbers (at least one required)
 
 <a name="configuringmycommerce"/>
+
 # Configuring MyCommerce
 We assume you have successfully signed up to MyCommerce and activated your account. Also necessary products / product modules / license templates are configured in NetLicensing.
 
@@ -88,6 +91,7 @@ User should receive an order confirmation page with licensee number as license c
 [[images/MyCommerce/08_order-complete.png]]
 
 <a name="quantitysupport"/>
+
 # Quantity support
 Quantity parameter from the shopping cart is supported in two different modes:
 
@@ -107,6 +111,7 @@ Select "Prevent changes to the cart" -> "Prevent changes to quantity and product
 [[images/MyCommerce/21_prevent-quantity-changes.png]]
 
 <a name="errorhandling"/>
+
 # Error handling
 In case an error happens in the Remote Code Generator, MyCommerce will not complete the purchase, and the end user will not receive his order confirmation, but will be redirected to an error page. Besides, MyCommerce will send you as a vendor a notification message to the email associated with your MyCommerce account. The error page and the email will contain the "Ref #" that is the PURCHASE_ID of the failed transaction. You can use this number to retrieve the NetLicensing Gateway log by sending the following request:
 
