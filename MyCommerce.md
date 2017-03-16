@@ -1,9 +1,9 @@
 [Introduction](#introduction)  
 [Limitations](#limitations)  
-[URL format](#urlformat)  
-[Configuring MyCommerce](#configuringmycommerce)  
-[Quantity support](#quantitysupport)  
-[Error handling](#errorhandling)  
+[URL format](#url-format)  
+[Configuring MyCommerce](#configuring-mycommerce)  
+[Quantity support](#quantity-support)  
+[Error handling](#error-handling)  
 
 # Introduction
 In this manual we assume you're familiar with NetLicensing and prepared a [[NetLicensing setup]] for your product.
@@ -46,8 +46,6 @@ Integration with [MyCommerce](https://www.mycommerce.com/) uses [Remote Code Gen
 * saveUserData=true - save user information (such as email, last name, first name, etc.) collected by MyCommerce with new licensee as custom properties
 * licenseTemplateNumber=ESUBS01-DEMO - List of NetLicensing license template numbers (at least one required)
 
-<a name="configuringmycommerce"/>
-
 # Configuring MyCommerce
 We assume you have successfully signed up to MyCommerce and activated your account. Also necessary products / product modules / license templates are configured in NetLicensing.
 
@@ -87,8 +85,6 @@ Attention: The input field must be configured for all languages, otherwise it wi
 User should receive an order confirmation page with licensee number as license code:
 [[images/MyCommerce/08_order-complete.png]]
 
-<a name="quantitysupport"/>
-
 # Quantity support
 Quantity parameter from the shopping cart is supported in two different modes:
 
@@ -106,8 +102,6 @@ On the generate links page:
 
 Select "Prevent changes to the cart" -> "Prevent changes to quantity and product removal"
 [[images/MyCommerce/21_prevent-quantity-changes.png]]
-
-<a name="errorhandling"/>
 
 # Error handling
 In case an error happens in the Remote Code Generator, MyCommerce will not complete the purchase, and the end user will not receive his order confirmation, but will be redirected to an error page. Besides, MyCommerce will send you as a vendor a notification message to the email associated with your MyCommerce account. The error page and the email will contain the "Ref #" that is the PURCHASE_ID of the failed transaction. You can use this number to retrieve the NetLicensing Gateway log by sending the following request:
