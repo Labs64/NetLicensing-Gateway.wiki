@@ -72,13 +72,17 @@ We assume you have successfully signed up to MyCommerce and activated your accou
 
 
 #### Step 3: Solution for Subscription renewal
-Subscription renewal requires existing licensee number to be passed to the code generator. This is accomplished by letting the user to enter it in the custom field. To configure custom field:
+**Option A:** by requesting existing licensee number
+This mode of subscription renewal requires existing licensee number to be passed to the code generator. This is accomplished by letting the user to enter it in the custom field. To configure custom field:
 * Click **Additional Options**
 [[images/MyCommerce/06_additional-options.png]]
 
 * set **ID** value to **`LICENSEENUMBER`**
 [[images/MyCommerce/07_edit-additional-options.png]]
 Attention: The input field must be configured for all languages, otherwise it will disappear on the checkout page when user switches languages. When additional languages are configured, it becomes visible on the checkout page only after certain time, not immediately.
+
+**Option B:** by licenses transfer
+This renewal mode uses a licenses transfer feature of NetLicensing. It requires a call to the [Licensee/transfer](https://www.labs64.de/confluence/x/qQCo) method from the client software, see [Transferring licenses between licensees](https://www.labs64.de/confluence/x/O4D6) on NetLicensing Wiki for details how to setup and use this method. Note that NetLicensing Gateway will already mark licensees for transfer as required.
 
 
 #### Step 4: Verify order confirmation page
