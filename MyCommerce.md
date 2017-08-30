@@ -82,6 +82,8 @@ This mode of subscription renewal requires existing licensee number to be passed
 [[images/MyCommerce/07_edit-additional-options.png]]
 Attention: The input field must be configured for all languages, otherwise it will disappear on the checkout page when user switches languages. When additional languages are configured, it becomes visible on the checkout page only after certain time, not immediately.
 
+Note: Since only a single licensee number can be used, **quantityToLicensee** must be set to **false**.
+
 **Option B:** by licenses transfer
 
 This renewal mode uses a licenses transfer feature of NetLicensing. It requires a call to the [Licensee/transfer](https://www.labs64.de/confluence/x/qQCo) method from the client software, see [Transferring licenses between licensees](https://www.labs64.de/confluence/x/O4D6) on NetLicensing Wiki for details how to setup and use this method. Note that NetLicensing Gateway will already mark licensees for transfer as required.
