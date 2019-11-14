@@ -86,7 +86,7 @@ Note: Since only a single licensee number can be used, **quantityToLicensee** mu
 
 **Option B:** by licenses transfer
 
-This renewal mode uses a licenses transfer feature of NetLicensing. It requires a call to the [Licensee/transfer](https://www.labs64.de/confluence/x/qQCo) method from the client software, see [Transferring licenses between licensees](https://www.labs64.de/confluence/x/O4D6) on NetLicensing Wiki for details how to setup and use this method. Note that NetLicensing Gateway will already mark licensees for transfer as required.
+This renewal mode uses a licenses transfer feature of NetLicensing. It requires a call to the [Licensee/transfer](https://netlicensing.io/wiki/licensee-services#transfer-licenses) method from the client software, see [Transferring licenses between licensees](https://netlicensing.io/wiki/transferring-licenses-between-licensees) on NetLicensing Wiki for details how to setup and use this method. Note that NetLicensing Gateway will already mark licensees for transfer as required.
 
 
 #### Step 4: Verify order confirmation page
