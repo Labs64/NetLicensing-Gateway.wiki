@@ -56,7 +56,7 @@ We assume you have successfully signed up to FastSpring and activated your accou
 [[images/FastSpring/02_create-product-details.png]]
 
 #### Step 2: Add **Fulfillment**
-* Click **Edit** in Delivery section
+* Click **Add Fulfillment**
 [[images/FastSpring/03_add-fulfillment.png]]
 
 * Choose **Generate a License** and click **Remote Server Request**
