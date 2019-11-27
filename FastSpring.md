@@ -12,9 +12,7 @@ Integration with [FastSpring](https://fastspring.com/) uses [Fulfillments](https
 
 **Option 1:** a new licensee is created for every FastSpring purchase. FastSpring allows to purchase several products at once (in the same shopping cart), in this case all these FastSpring products must be mapped to a single NetLicensing product, and all will be associated with the same licensee. Accordingly, FastSpring will return the same license code several times.
 
-// TODO(AY): there is no way to do that
-
-**Option 2:** FastSpring product may be configured to add licenses to an existing licensee, instead of creating a new one. To use this functionality, custom parameter with name 'licenseeNumber' must be configured for this product.
+**Option 2:** FastSpring product may be configured to add licenses to an existing licensee, instead of creating a new one. To use this functionality, 'licenseeNumber' parameter must be configured for this product.
 
 # Limitations
 * Too big quantity may lead to incomplete purchase, see [Quantity support](#quantitysupport) below.
