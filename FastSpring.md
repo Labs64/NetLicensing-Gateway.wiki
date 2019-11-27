@@ -74,7 +74,14 @@ We assume you have successfully signed up to FastSpring and activated your accou
 [[images/FastSpring/07_remote-license-configuration.png]]
 
 #### Step 3: Solution for Subscription renewal
-**Option A:** by licenses transfer
+**Option A:** by requesting existing licensee number
+
+This mode of subscription renewal requires existing licensee number to be passed to the code generator. This is accomplished by passing licenseeNumber with tags parameter. To tags field see:
+[FastSpring Tags](https://docs.fastspring.com/integrating-with-fastspring/passing-and-capturing-custom-order-tags-and-product-attributes)
+
+Note: Since only a single licensee number can be used, **quantityToLicensee** must be set to **false**.
+
+**Option B:** by licenses transfer
 
 This renewal mode uses a licenses transfer feature of NetLicensing. It requires a call to the [Licensee/transfer](https://netlicensing.io/wiki/licensee-services#transfer-licenses) method from the client software, see [Transferring licenses between licensees](https://netlicensing.io/wiki/transferring-licenses-between-licensees) on NetLicensing Wiki for details how to setup and use this method. Note that NetLicensing Gateway will already mark licensees for transfer as required.
 
@@ -87,18 +94,15 @@ Quantity parameter from the shopping cart is supported in two different modes:
 
 **Mode 1 (default):** Enabled by default (*quantityToLicensee* omitted) or by setting the *quantityToLicensee* parameter explicitly to "true". In this case quantity >1 will be equivalent to the same number of separate checkouts, i.e. the Gateway will create as many licensees as the requested quantity, each licensee getting the licenses according to the specified license templates. Generated licensee numbers are returned as a list, one number per line ('\n' separated).
 
-//TODO(AY): not yet **Mode 2:** Activated by setting *quantityToLicensee* parameter to "false". Gateway will add as many licenses as the requested quantity to the same licensee for each license template. *Note: you must only specify license templates that may be used to create multiple licenses for the same licensee, e.g. subscription time volume. Specifying license template that only allows a single license will lead to an error on quantity >1.*
+**Mode 2:** Activated by setting *quantityToLicensee* parameter to "false". Gateway will add as many licenses as the requested quantity to the same licensee for each license template. *Note: you must only specify license templates that may be used to create multiple licenses for the same licensee, e.g. subscription time volume. Specifying license template that only allows a single license will lead to an error on quantity >1.*
 
 ## Big quantity issue
 Execution time of a single request to the Gateway will linear increase with the quantity. If too big quantity is entered (in a range of hundreds), FastSpring will timeout on external code generator execution, reporting the purchase as failed. The Gateway will nevertheless finish its job, however all generated licensee numbers will not be returned to the user.
 
-//TODO(AY): not yet Since FastSpring does not allow to specify the quantity upper limit, the only possible way to avoid this situation currently is to prevent the quantity change by the user in the shopping cart:
+Since FastSpring does not allow to specify the quantity upper limit, the only possible way to avoid this situation currently is to prevent the quantity change by the user in the shopping cart:
 
-On the generate links page:
-[[images/FastSpring/20_generate-link.png]]
-
-Select "Prevent changes to the cart" -> "Prevent changes to quantity and product removal"
-[[images/FastSpring/21_prevent-quantity-changes.png]]
+Select "Default Quantity" -> "Locked"
+[[images/FastSpring/09_prevent-quantity-change.png]]
 
 # Error handling
 In case an error happens in the Remote Code Generator, FastSpring will not complete the purchase, and the end user will not receive his order confirmation, but will be redirected to an error page. Besides, FastSpring will send you as a vendor a notification message to the email associated with your FastSpring account. The error page and the email will contain the "Order Reference: #" that is the 'reference' of the failed transaction. You can use this number to retrieve the NetLicensing Gateway log by sending the following request:
