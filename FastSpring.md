@@ -114,3 +114,7 @@ NetLicensing Gateway keeps the logs for 30 days, however logs are only kept in m
 
 ## Non-existing product case
 If you see `NotFoundException: Requested product does not exist` instead of the log, ensure your productNumber is correct. If the same productNumber was used for the failed `codegen` call, the failure was due to the wrong productNumber, no logs can be retrieved in this case.
+
+# References
+* https://community.fastspring.com/s/article/Integrating-NetLicensing
+* https://netlicensing.io
