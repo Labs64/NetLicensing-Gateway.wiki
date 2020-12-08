@@ -66,7 +66,7 @@ We assume you have successfully signed up to FastSpring and activated your accou
 * click **Security** tab and copy Private Key
 [[images/FastSpring/06_private-key-security.png]]
 
-* create Token with **tokenType=APIKEY**, **apiKeyRole=ROLE_APIKEY_ADMIN** and Custom property **privateKey=<copied from previous step>** on NetLicensing side. (see: [NetLicensing API Documentation](https://netlicensing.io/wiki/token-services#create-token))
+* create Token with **tokenType=APIKEY**, **apiKeyRole=ROLE_APIKEY_ADMIN** and Custom property **fastspringPrivateKey=(copied from previous step)** on NetLicensing side. (see: [NetLicensing API Documentation](https://netlicensing.io/wiki/token-services#create-token))
 
 * click **Parameter** tab and insert necessary fields. Insert apiKey number from the previous step.
 [[images/FastSpring/07_remote-license-configuration.png]]
