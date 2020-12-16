@@ -1,3 +1,7 @@
+Moved to [NetLicensing Wiki / FastSpring](https://netlicensing.io/wiki/fastspring)
+
+---
+
 [Introduction](#introduction)  
 [Limitations](#limitations)  
 [URL format](#url-format)  
