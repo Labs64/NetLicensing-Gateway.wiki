@@ -1,3 +1,0 @@
-**Labs64 NetLicensing - Innovative License Management Solution**
-
-[Website](https://netlicensing.io) | [Licensing Models](https://netlicensing.io/licensing-models/) | [Getting Started](https://netlicensing.io/getting-started/) | [NetLicensing API](https://netlicensing.io/wiki/restful-api)
