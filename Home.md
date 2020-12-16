@@ -1,1 +1,1 @@
-Moved to [NetLicensing Wiki](https://netlicensing.io/wiki/gateway)
+Moved to [NetLicensing Wiki / Gateway](https://netlicensing.io/wiki/gateway)
