@@ -1,3 +1,7 @@
+Moved to [NetLicensing Wiki / MyCommerce](https://netlicensing.io/wiki/mycommerce)
+
+---
+
 [Introduction](#introduction)  
 [Limitations](#limitations)  
 [URL format](#url-format)  
